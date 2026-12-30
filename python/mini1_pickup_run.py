@@ -28,24 +28,25 @@ class Team:
     # ---- Your turn (Level 2) ----
     def add(self, player_name):
         # TODO: add player_name to this team's players.
-        pass
+        self.players.append(player_name)
 
     def roster(self):
         # TODO: return the players, but as a COPY, so code outside can't change
         # the team by editing what you hand back.
-        return None
+        return self.players.copy()
 
 
 class Run:
     def __init__(self):
         # TODO: give each Run its own empty points dict (name -> total points).
         # Trap: don't make it a class attribute (drill 2, block 11).
-        pass
+        self.points = {}
 
     def record(self, player_name, points):
         # TODO: add points to this player's total. A player with no points yet starts at 0.
         # Hint: dict.get(key, default).
-        pass
+        # Get the current player's points and add the points they just scored
+        self.points[player_name] = self.points.get(player_name, 0) + points
 
     def leaderboard(self):
         # TODO: return a list of (name, total) tuples, highest total first.
